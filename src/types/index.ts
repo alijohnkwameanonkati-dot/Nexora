@@ -59,6 +59,12 @@ export interface AgencyPublicConfig {
   agencyLocation: string;
 }
 
+export interface SpamChallenge {
+  a: number;
+  b: number;
+  prompt: string;
+}
+
 export interface InquiryFormPayload {
   fullName: string;
   businessName: string;

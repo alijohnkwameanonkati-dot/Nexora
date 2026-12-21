@@ -3,7 +3,7 @@ import heroWorkspaceImg from '../assets/images/hero_nexora_workspace_17947252877
 export const HERO_MEDIA = {
   workspaceImage: heroWorkspaceImg,
   workspaceAlt:
-    'Nexora Digital dark architectural design studio overlooking the city skyline at blue hour with dual-monitor engineering workstation',
+    'Webnix dark architectural design studio overlooking the city skyline at blue hour with dual-monitor engineering workstation',
 };
 
 export const TRUST_PILLARS = [
@@ -108,7 +108,7 @@ export const SAMPLE_TESTIMONIALS = [
 
 export const ABOUT_CONTENT = {
   whoWeAre:
-    'Nexora Digital is a modern web design and digital development agency dedicated to helping ambitious businesses turn ideas into dependable, high-performing online platforms. We work across small businesses, hospitality venues, independent creatives, startups, and established service firms.',
+    'Webnix is a modern web design and digital development agency dedicated to helping ambitious businesses turn ideas into dependable, high-performing online platforms. We work across small businesses, hospitality venues, independent creatives, startups, and established service firms.',
   mission:
     'To help businesses unlock their digital potential through exceptional website design and development.',
   vision:

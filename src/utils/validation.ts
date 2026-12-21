@@ -46,8 +46,9 @@ export function validateInquiryFields(fields: InquiryFormFields): InquiryFieldEr
     errors.description = 'Please describe your project goals (minimum 20 characters).';
   }
 
-  if (fields.humanCheck.trim() !== '12') {
-    errors.humanCheck = 'Please enter 12 to verify you are human.';
+  const humanAnswer = fields.humanCheck.trim();
+  if (!/^-?\d+$/.test(humanAnswer)) {
+    errors.humanCheck = 'Please enter the numeric answer to the verification question.';
   }
 
   return errors;

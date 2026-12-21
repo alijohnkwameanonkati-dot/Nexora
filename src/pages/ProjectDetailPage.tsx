@@ -16,18 +16,18 @@ export function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
 
   if (!project) {
     return (
-      <section className="bg-slate-50 py-24">
+      <section className="py-24">
         <div className="mx-auto max-w-2xl px-5 text-center">
-          <h1 className="font-display text-2xl font-bold text-slate-900">
+          <h1 className="font-display text-2xl font-bold text-white">
             Concept Project Not Found
           </h1>
-          <p className="mt-3 text-sm text-slate-600">
+          <p className="mt-3 text-sm text-slate-400">
             The requested demonstration case study does not exist or has moved.
           </p>
           <button
             type="button"
             onClick={() => navigate('/portfolio')}
-            className="mt-6 min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg cursor-pointer"
+            className="mt-6 min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold btn-webnix-primary rounded-lg cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back to Portfolio</span>
@@ -52,12 +52,13 @@ export function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
   return (
     <div>
       {/* Header Band */}
-      <section className="bg-[#070B14] text-white border-b border-slate-800/80">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-webnix-hero text-white border-b border-white/10">
+        <div className="absolute inset-0 bg-architectural-grid pointer-events-none" aria-hidden="true" />
+        <div className="relative mx-auto max-w-6xl px-5 sm:px-8 py-14 sm:py-20">
           <button
             type="button"
             onClick={() => navigate('/portfolio')}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Back to All Concept Projects</span>
@@ -65,7 +66,7 @@ export function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
 
           <div className="mt-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-3xl">
-              <p className="text-xs sm:text-sm font-medium text-blue-400">
+              <p className="text-xs sm:text-sm font-medium text-cyan-400">
                 {project.category} <span aria-hidden="true" className="mx-1.5 text-slate-600">·</span> {project.conceptBadge}
               </p>
               <h1 className="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">
@@ -83,7 +84,7 @@ export function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
                   preselectedService: categoryToServiceMap[project.category] || 'Business Website Development',
                 })
               }
-              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 w-fit"
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold btn-webnix-primary rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 w-fit"
             >
               <span>Request a Similar Website</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -93,10 +94,10 @@ export function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
       </section>
 
       {/* Main Content */}
-      <section className="bg-white border-b border-slate-200">
+      <section className="border-b border-white/10">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14 sm:py-20 space-y-14">
           {/* Showcase Media */}
-          <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[16/9] max-h-[540px] w-full">
+          <div className="rounded-2xl overflow-hidden border border-white/15 bg-slate-900 aspect-[16/9] max-h-[540px] w-full">
             <ImageWithFallback
               src={project.image}
               alt={project.imageAlt}
@@ -107,16 +108,16 @@ export function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
 
           {/* Engineering Benchmark Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {project.benchmarkMetrics.map((metric) => (
+            {project.benchmarkMetrics.map((metric, idx) => (
               <div
                 key={metric.label}
-                className="p-6 rounded-2xl bg-slate-50 border border-slate-200"
+                className="p-6 rounded-2xl bg-[#090B14]/85 border border-white/10"
               >
-                <p className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums">
+                <p className={`font-display text-2xl sm:text-3xl font-bold tabular-nums ${idx % 2 === 0 ? 'text-cyan-300' : 'text-fuchsia-300'}`}>
                   {metric.value}
                 </p>
-                <p className="mt-1.5 text-sm font-semibold text-slate-800">{metric.label}</p>
-                <p className="mt-1 text-xs text-slate-500">{metric.context}</p>
+                <p className="mt-1.5 text-sm font-semibold text-white">{metric.label}</p>
+                <p className="mt-1 text-xs text-slate-400">{metric.context}</p>
               </div>
             ))}
           </div>
@@ -126,10 +127,10 @@ export function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
             <div className="lg:col-span-7 space-y-10">
               <Reveal>
                 <div>
-                  <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
+                  <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
                     Project Overview
                   </h2>
-                  <p className="mt-3 text-base text-slate-600 leading-relaxed">
+                  <p className="mt-3 text-base text-slate-300 leading-relaxed">
                     {project.overview}
                   </p>
                 </div>
@@ -137,13 +138,13 @@ export function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
 
               <Reveal delay={0.05}>
                 <div>
-                  <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
+                  <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
                     Project Objectives
                   </h2>
                   <ul className="mt-4 space-y-3">
                     {project.objectives.map((obj) => (
-                      <li key={obj} className="flex items-start gap-3 text-sm sm:text-base text-slate-700">
-                        <Check className="w-4 h-4 text-blue-600 shrink-0 mt-1" aria-hidden="true" />
+                      <li key={obj} className="flex items-start gap-3 text-sm sm:text-base text-slate-300">
+                        <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-1" aria-hidden="true" />
                         <span>{obj}</span>
                       </li>
                     ))}
@@ -153,10 +154,10 @@ export function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
 
               <Reveal delay={0.08}>
                 <div>
-                  <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
+                  <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
                     Design &amp; UX Approach
                   </h2>
-                  <p className="mt-3 text-base text-slate-600 leading-relaxed">
+                  <p className="mt-3 text-base text-slate-300 leading-relaxed">
                     {project.designApproach}
                   </p>
                 </div>
@@ -164,35 +165,38 @@ export function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
             </div>
 
             <aside className="lg:col-span-5 space-y-6">
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-7 space-y-6">
+              <div className="rounded-2xl border border-white/10 bg-webnix-surface p-6 sm:p-7 space-y-6">
                 <div>
-                  <h3 className="font-display text-base font-bold text-slate-900">
+                  <h3 className="font-display text-base font-bold text-white">
                     Main Features Implemented
                   </h3>
                   <ul className="mt-3 space-y-2.5">
-                    {project.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-700">
-                        <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0 mt-2" aria-hidden="true" />
+                    {project.features.map((feature, idx) => (
+                      <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-300">
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full shrink-0 mt-2 ${idx % 2 === 0 ? 'bg-cyan-400' : 'bg-fuchsia-400'}`}
+                          aria-hidden="true"
+                        />
                         <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="pt-5 border-t border-slate-200">
-                  <h3 className="font-display text-base font-bold text-slate-900">
+                <div className="pt-5 border-t border-white/10">
+                  <h3 className="font-display text-base font-bold text-white">
                     Architecture &amp; Stack
                   </h3>
-                  <p className="mt-2 font-mono text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <p className="mt-2 font-mono text-xs sm:text-sm text-cyan-300 leading-relaxed">
                     {project.technologies.join(' · ')}
                   </p>
                 </div>
 
-                <div className="pt-5 border-t border-slate-200">
-                  <h3 className="font-display text-base font-bold text-slate-900">
+                <div className="pt-5 border-t border-white/10">
+                  <h3 className="font-display text-base font-bold text-white">
                     Key Highlights
                   </h3>
-                  <ul className="mt-2.5 space-y-2 text-xs sm:text-sm text-slate-600">
+                  <ul className="mt-2.5 space-y-2 text-xs sm:text-sm text-slate-400">
                     {project.highlights.map((hl) => (
                       <li key={hl}>• {hl}</li>
                     ))}
@@ -208,17 +212,17 @@ export function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
           </Reveal>
 
           {/* Next / Previous Project Navigation */}
-          <div className="pt-8 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <button
               type="button"
               onClick={() => navigate(`/portfolio/${prevProject.slug}`)}
-              className="p-5 rounded-xl border border-slate-200 hover:border-blue-300 bg-slate-50 hover:bg-white text-left transition-all cursor-pointer"
+              className="p-5 rounded-xl border border-white/10 hover:border-cyan-400/50 bg-[#090B14]/85 hover:bg-white/5 text-left transition-all cursor-pointer"
             >
-              <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
+              <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
                 <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Previous Concept</span>
               </span>
-              <p className="mt-1 font-display text-base font-bold text-slate-900">
+              <p className="mt-1 font-display text-base font-bold text-white">
                 {prevProject.title}
               </p>
             </button>
@@ -226,13 +230,13 @@ export function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
             <button
               type="button"
               onClick={() => navigate(`/portfolio/${nextProject.slug}`)}
-              className="p-5 rounded-xl border border-slate-200 hover:border-blue-300 bg-slate-50 hover:bg-white text-left sm:text-right transition-all cursor-pointer"
+              className="p-5 rounded-xl border border-white/10 hover:border-fuchsia-400/50 bg-[#090B14]/85 hover:bg-white/5 text-left sm:text-right transition-all cursor-pointer"
             >
-              <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
+              <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
                 <span>Next Concept</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
-              <p className="mt-1 font-display text-base font-bold text-slate-900">
+              <p className="mt-1 font-display text-base font-bold text-white">
                 {nextProject.title}
               </p>
             </button>

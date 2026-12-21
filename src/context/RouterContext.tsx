@@ -23,33 +23,33 @@ function normalizePath(pathname: string): string {
 function updateSeoForPath(path: string): void {
   if (path === '/') {
     applyPageSeo({
-      title: 'Nexora Digital – Web Design & Digital Development Agency',
+      title: 'Webnix – Web Design & Digital Development Agency',
       description:
-        'Nexora Digital builds responsive business websites, restaurant platforms, e-commerce storefronts, and custom digital experiences that move businesses forward.',
+        'Webnix builds responsive business websites, restaurant platforms, e-commerce storefronts, and custom digital experiences that move businesses forward.',
     });
     return;
   }
   if (path === '/about') {
     applyPageSeo({
-      title: 'About Nexora Digital – Mission, Vision & Engineering Approach',
+      title: 'About Webnix – Mission, Vision & Engineering Approach',
       description:
-        'Learn how Nexora Digital partners with businesses, startups, and hospitality brands to build reliable, modern websites and digital platforms.',
+        'Learn how Webnix partners with businesses, startups, and hospitality brands to build reliable, modern websites and digital platforms.',
     });
     return;
   }
   if (path === '/services') {
     applyPageSeo({
-      title: 'Services – Business, Restaurant & E-Commerce Web Development | Nexora Digital',
+      title: 'Services – Business, Restaurant & E-Commerce Web Development | Webnix',
       description:
-        'Explore Nexora Digital web development services: business websites, restaurant websites, e-commerce stores, portfolios, landing pages, redesigns, and maintenance.',
+        'Explore Webnix web development services: business websites, restaurant websites, e-commerce stores, portfolios, landing pages, redesigns, and maintenance.',
     });
     return;
   }
   if (path === '/portfolio') {
     applyPageSeo({
-      title: 'Portfolio & Concept Demonstrations | Nexora Digital',
+      title: 'Portfolio & Concept Demonstrations | Webnix',
       description:
-        'Browse Nexora Digital demonstration case studies spanning hospitality, corporate business, e-commerce retail, personal portfolios, and professional services.',
+        'Browse Webnix demonstration case studies spanning hospitality, corporate business, e-commerce retail, personal portfolios, and professional services.',
     });
     return;
   }
@@ -58,7 +58,7 @@ function updateSeoForPath(path: string): void {
     const project = PORTFOLIO_PROJECTS.find((p) => p.slug === slug);
     if (project) {
       applyPageSeo({
-        title: `${project.title} (${project.category} Concept) | Nexora Digital`,
+        title: `${project.title} (${project.category} Concept) | Webnix`,
         description: project.shortDescription,
       });
       return;
@@ -66,16 +66,16 @@ function updateSeoForPath(path: string): void {
   }
   if (path === '/contact') {
     applyPageSeo({
-      title: 'Start a Project & Contact | Nexora Digital',
+      title: 'Start a Project & Contact | Webnix',
       description:
-        'Tell Nexora Digital about your website project. Submit a validated project inquiry or connect directly via WhatsApp or email.',
+        'Tell Webnix about your website project. Submit a validated project inquiry or connect directly via WhatsApp or email.',
     });
     return;
   }
   applyPageSeo({
-    title: 'Nexora Digital – Web Design & Digital Development Agency',
+    title: 'Webnix – Web Design & Digital Development Agency',
     description:
-      'Nexora Digital designs and builds responsive, modern websites for ambitious businesses.',
+      'Webnix designs and builds responsive, modern websites for ambitious businesses.',
   });
 }
 

@@ -38,33 +38,72 @@ function getClientIp(req: Request): string {
   return req.socket.remoteAddress || 'unknown';
 }
 
-function signFormToken(issuedAt: number): string {
+function createMathChallenge(): { a: number; b: number; operator: '+' | '-'; answer: string; prompt: string } {
+  const isSubtraction = crypto.randomInt(0, 2) === 1;
+  if (isSubtraction) {
+    const b = crypto.randomInt(2, 12);
+    const a = crypto.randomInt(b + 2, b + 18);
+    return {
+      a,
+      b,
+      operator: '-',
+      answer: String(a - b),
+      prompt: `What is ${a} − ${b}?`,
+    };
+  }
+  const a = crypto.randomInt(3, 19);
+  const b = crypto.randomInt(2, 16);
+  return {
+    a,
+    b,
+    operator: '+',
+    answer: String(a + b),
+    prompt: `What is ${a} + ${b}?`,
+  };
+}
+
+function signFormToken(issuedAt: number, expectedAnswer: string): string {
   const hmac = crypto.createHmac('sha256', TOKEN_SECRET);
-  hmac.update(String(issuedAt));
+  hmac.update(`${issuedAt}.${expectedAnswer}`);
   return `${issuedAt}.${hmac.digest('hex')}`;
 }
 
-function verifyFormToken(token: string): { valid: boolean; reason?: string } {
+function verifyFormTokenAndAnswer(
+  token: string,
+  submittedAnswer: string
+): { valid: boolean; reason?: string; fieldError?: boolean } {
   if (!token || typeof token !== 'string' || !token.includes('.')) {
-    return { valid: false, reason: 'Missing security verification token.' };
+    return { valid: false, reason: 'Missing security verification token. Please refresh the question.' };
   }
   const [rawTs, signature] = token.split('.');
   const issuedAt = Number(rawTs);
   if (!Number.isFinite(issuedAt) || !signature) {
-    return { valid: false, reason: 'Malformed verification token.' };
-  }
-  const expected = signFormToken(issuedAt).split('.')[1];
-  const sigBuf = Buffer.from(signature, 'utf8');
-  const expBuf = Buffer.from(expected, 'utf8');
-  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
-    return { valid: false, reason: 'Invalid verification signature.' };
+    return { valid: false, reason: 'Malformed verification token. Please refresh the question.' };
   }
   const elapsed = Date.now() - issuedAt;
   if (elapsed < 1200) {
     return { valid: false, reason: 'Submission occurred too rapidly. Please review and try again.' };
   }
   if (elapsed > 4 * 60 * 60 * 1000) {
-    return { valid: false, reason: 'Session expired. Please refresh and submit again.' };
+    return { valid: false, reason: 'Verification session expired. Please refresh and submit again.' };
+  }
+  const cleanAnswer = submittedAnswer.trim();
+  if (!/^\d{1,3}$/.test(cleanAnswer)) {
+    return {
+      valid: false,
+      reason: 'Please enter the correct numeric answer to the anti-spam question.',
+      fieldError: true,
+    };
+  }
+  const expected = signFormToken(issuedAt, cleanAnswer).split('.')[1];
+  const sigBuf = Buffer.from(signature, 'utf8');
+  const expBuf = Buffer.from(expected, 'utf8');
+  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+    return {
+      valid: false,
+      reason: 'Incorrect verification answer. Please check the math question and try again.',
+      fieldError: true,
+    };
   }
   return { valid: true };
 }
@@ -100,23 +139,38 @@ async function startServer() {
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({
       status: 'ok',
-      service: 'nexora-digital',
+      service: 'webnix',
       timestamp: new Date().toISOString(),
     });
   });
 
   app.get('/api/config', (_req: Request, res: Response) => {
     res.json({
-      whatsappNumber: process.env.NEXORA_WHATSAPP_NUMBER || '0249736777',
-      contactEmail: process.env.NEXORA_CONTACT_EMAIL || 'alijohnkwameanonkati@gmail.com',
-      agencyLocation: process.env.NEXORA_AGENCY_LOCATION || 'Accra · Remote Worldwide',
+      whatsappNumber:
+        process.env.WEBNIX_WHATSAPP_NUMBER ||
+        process.env.NEXORA_WHATSAPP_NUMBER ||
+        '0249736777',
+      contactEmail:
+        process.env.WEBNIX_CONTACT_EMAIL ||
+        process.env.NEXORA_CONTACT_EMAIL ||
+        'alijohnkwameanonkati@gmail.com',
+      agencyLocation:
+        process.env.WEBNIX_AGENCY_LOCATION ||
+        process.env.NEXORA_AGENCY_LOCATION ||
+        'Accra · Remote Worldwide',
     });
   });
 
   app.get('/api/inquiries/token', (_req: Request, res: Response) => {
     const issuedAt = Date.now();
+    const challenge = createMathChallenge();
     res.json({
-      token: signFormToken(issuedAt),
+      token: signFormToken(issuedAt, challenge.answer),
+      challenge: {
+        a: challenge.a,
+        b: challenge.b,
+        prompt: challenge.prompt,
+      },
     });
   });
 
@@ -146,17 +200,14 @@ async function startServer() {
         return;
       }
 
-      // Token timing verification
-      const tokenCheck = verifyFormToken(body.securityToken);
-      if (!tokenCheck.valid) {
-        res.status(400).json({ error: tokenCheck.reason });
-        return;
-      }
-
-      // Human verification check
+      // Token timing + randomized math challenge verification
       const humanAnswer = sanitizeText(body.humanCheck, 16);
-      if (humanAnswer !== '12') {
-        res.status(400).json({ error: 'Please answer the anti-spam verification question correctly (7 + 5).' });
+      const tokenCheck = verifyFormTokenAndAnswer(body.securityToken, humanAnswer);
+      if (!tokenCheck.valid) {
+        res.status(400).json({
+          error: tokenCheck.reason,
+          ...(tokenCheck.fieldError ? { fieldErrors: { humanCheck: tokenCheck.reason || 'Incorrect answer.' } } : {}),
+        });
         return;
       }
 
@@ -201,7 +252,7 @@ async function startServer() {
         return;
       }
 
-      const referenceId = `NX-${new Date().getFullYear()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+      const referenceId = `WX-${new Date().getFullYear()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
       const submittedAt = new Date().toISOString();
 
       const inquiryRecord = {
@@ -226,7 +277,7 @@ async function startServer() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              source: 'Nexora Digital Website',
+              source: 'Webnix Website',
               ...inquiryRecord,
             }),
           });
@@ -271,7 +322,7 @@ async function startServer() {
   }
 
   const server = app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Nexora Digital server running on http://0.0.0.0:${PORT} (${IS_PROD ? 'production' : 'development'})`);
+    console.log(`Webnix server running on http://0.0.0.0:${PORT} (${IS_PROD ? 'production' : 'development'})`);
   });
 
   server.on('error', (err) => {
@@ -281,6 +332,6 @@ async function startServer() {
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start Nexora Digital server:', err);
+  console.error('Failed to start Webnix server:', err);
   process.exit(1);
 });

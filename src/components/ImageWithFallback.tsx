@@ -23,9 +23,9 @@ export function ImageWithFallback({
       <div
         role="img"
         aria-label={alt}
-        className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-slate-200 p-6 text-center"
+        className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#070811] via-cyan-950/60 to-fuchsia-950/60 text-slate-200 p-6 text-center"
       >
-        <Layers className="w-7 h-7 text-blue-400" strokeWidth={1.6} aria-hidden="true" />
+        <Layers className="w-7 h-7 text-cyan-400" strokeWidth={1.6} aria-hidden="true" />
         <span className="font-display text-sm font-semibold tracking-tight">
           {fallbackTitle || alt}
         </span>

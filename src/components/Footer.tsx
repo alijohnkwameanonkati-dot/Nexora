@@ -20,7 +20,7 @@ export function Footer({ config }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#070B14] text-slate-300 border-t border-slate-800/80">
+    <footer className="bg-[#040408] text-slate-300 border-t border-white/10">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column */}
@@ -31,14 +31,14 @@ export function Footer({ config }: FooterProps) {
                 e.preventDefault();
                 navigate('/');
               }}
-              className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-md"
+              className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-md"
             >
               <LogoMark tone="light" />
             </a>
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
               {AGENCY_BRAND.description}
             </p>
-            <p className="text-xs font-display font-semibold tracking-wider text-blue-400 uppercase pt-1">
+            <p className="text-xs font-display font-semibold tracking-wider text-webnix-gradient uppercase pt-1">
               {AGENCY_BRAND.footerTagline}
             </p>
           </div>
@@ -57,7 +57,7 @@ export function Footer({ config }: FooterProps) {
                       e.preventDefault();
                       navigate(item.path);
                     }}
-                    className="text-slate-400 hover:text-white transition-colors"
+                    className="text-slate-400 hover:text-cyan-300 transition-colors"
                   >
                     {item.label}
                   </a>
@@ -80,7 +80,7 @@ export function Footer({ config }: FooterProps) {
                       e.preventDefault();
                       navigate('/services');
                     }}
-                    className="text-slate-400 hover:text-white transition-colors"
+                    className="text-slate-400 hover:text-cyan-300 transition-colors"
                   >
                     {service.shortTitle}
                   </a>
@@ -104,7 +104,7 @@ export function Footer({ config }: FooterProps) {
                         e.preventDefault();
                         navigate(`/portfolio/${project.slug}`);
                       }}
-                      className="text-slate-400 hover:text-white transition-colors"
+                      className="text-slate-400 hover:text-fuchsia-300 transition-colors"
                     >
                       {project.title}
                     </a>
@@ -113,25 +113,25 @@ export function Footer({ config }: FooterProps) {
               </ul>
             </div>
 
-            <div className="space-y-2.5 pt-2 border-t border-slate-800/80">
+            <div className="space-y-2.5 pt-2 border-t border-white/10">
               <h2 className="text-xs font-semibold tracking-wider uppercase text-white">
                 Direct Contact
               </h2>
               <div className="flex flex-col gap-2 text-sm">
                 <a
                   href={buildMailtoUrl(config.contactEmail)}
-                  className="inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 text-slate-300 hover:text-cyan-300 transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-blue-400 shrink-0" aria-hidden="true" />
+                  <Mail className="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true" />
                   <span className="truncate">{config.contactEmail}</span>
                 </a>
                 <a
                   href={buildWhatsAppUrl(config.whatsappNumber)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 text-slate-300 hover:text-fuchsia-300 transition-colors"
                 >
-                  <MessageSquare className="w-4 h-4 text-blue-400 shrink-0" aria-hidden="true" />
+                  <MessageSquare className="w-4 h-4 text-fuchsia-400 shrink-0" aria-hidden="true" />
                   <span>WhatsApp: {config.whatsappNumber}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
                 </a>
@@ -142,8 +142,8 @@ export function Footer({ config }: FooterProps) {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-14 pt-7 border-t border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
-          <p>&copy; {currentYear} Nexora Digital. All rights reserved.</p>
+        <div className="mt-14 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+          <p>&copy; {currentYear} Webnix. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-5">
             <a
               href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
@@ -151,17 +151,17 @@ export function Footer({ config }: FooterProps) {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-slate-300 transition-colors"
+              className="hover:text-cyan-300 transition-colors"
             >
               LinkedIn
             </a>
             <a
               href={`https://x.com/intent/tweet?text=${encodeURIComponent(
-                'Nexora Digital — Web Design & Digital Development Agency'
+                'Webnix — Web Design & Digital Development Agency'
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-slate-300 transition-colors"
+              className="hover:text-fuchsia-300 transition-colors"
             >
               X / Twitter
             </a>
@@ -171,7 +171,7 @@ export function Footer({ config }: FooterProps) {
                 e.preventDefault();
                 navigate('/contact');
               }}
-              className="hover:text-slate-300 transition-colors"
+              className="hover:text-white transition-colors"
             >
               Start a Project
             </a>

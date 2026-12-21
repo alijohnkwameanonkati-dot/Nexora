@@ -10,6 +10,8 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    background-color: #050509;
+    color: #f1f5f9;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -21,23 +23,62 @@
   }
 
   :focus-visible {
-    outline: 2px solid #3b82f6;
+    outline: 2px solid #22d3ee;
     outline-offset: 2px;
   }
+
+  select option {
+    background-color: #0b0d17;
+    color: #f1f5f9;
+  }
+}
+
+.bg-webnix-canvas {
+  background-color: #050509;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 12% 10%, rgba(6, 182, 212, 0.14), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 88% 18%, rgba(217, 70, 239, 0.13), transparent 60%),
+    radial-gradient(ellipse 65% 50% at 50% 92%, rgba(6, 182, 212, 0.09), transparent 65%);
+}
+
+.bg-webnix-surface {
+  background: linear-gradient(
+    135deg,
+    rgba(6, 182, 212, 0.06) 0%,
+    rgba(9, 10, 18, 0.92) 48%,
+    rgba(217, 70, 239, 0.06) 100%
+  );
+}
+
+.bg-webnix-hero {
+  background-color: #050509;
+  background-image:
+    radial-gradient(ellipse 60% 55% at 18% 22%, rgba(6, 182, 212, 0.22), transparent 62%),
+    radial-gradient(ellipse 55% 55% at 86% 24%, rgba(217, 70, 239, 0.20), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 55% 95%, rgba(14, 165, 233, 0.10), transparent 60%);
 }
 
 .bg-architectural-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 70, 239, 0.05) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
-.bg-architectural-grid-light {
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
+.text-webnix-gradient {
+  background-image: linear-gradient(95deg, #22d3ee 0%, #e879f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-webnix-primary {
+  background-image: linear-gradient(95deg, #06b6d4 0%, #c026d3 100%);
+  color: #ffffff;
+}
+
+.btn-webnix-primary:hover {
+  background-image: linear-gradient(95deg, #22d3ee 0%, #d946ef 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

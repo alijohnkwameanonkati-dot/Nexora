@@ -29,7 +29,7 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-[#080C15]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#050509]/85 backdrop-blur-md">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
@@ -38,8 +38,8 @@ export function Navbar() {
             e.preventDefault();
             navigate('/');
           }}
-          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-md py-1 whitespace-nowrap shrink-0"
-          aria-label="Nexora Digital Home"
+          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-md py-1 whitespace-nowrap shrink-0"
+          aria-label="Webnix Home"
         >
           <LogoMark tone="light" />
         </a>
@@ -58,7 +58,7 @@ export function Navbar() {
                 }}
                 aria-current={active ? 'page' : undefined}
                 className={`relative py-1.5 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
-                  active ? 'text-white' : 'text-slate-300 hover:text-white'
+                  active ? 'text-white' : 'text-slate-300 hover:text-cyan-300'
                 }`}
               >
                 {item.label}
@@ -66,7 +66,7 @@ export function Navbar() {
                   <motion.span
                     layoutId={prefersReduced ? undefined : 'nav-active-indicator'}
                     transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-blue-500 rounded-full"
+                    className="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-gradient-to-r from-cyan-400 to-fuchsia-500 rounded-full"
                   />
                 )}
               </a>
@@ -79,7 +79,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => navigate('/contact')}
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 active:scale-[0.98] rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-sm shadow-blue-950/50"
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold btn-webnix-primary active:scale-[0.98] rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-sm shadow-fuchsia-950/40"
           >
             Start a Project
           </button>
@@ -90,7 +90,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800/80 transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -106,7 +106,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden border-t border-slate-800 bg-[#080C15] px-5 py-5"
+            className="md:hidden border-t border-white/10 bg-[#050509] px-5 py-5"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
@@ -123,23 +123,22 @@ export function Navbar() {
                     aria-current={active ? 'page' : undefined}
                     className={`min-h-[44px] flex items-center justify-between px-3.5 rounded-lg text-base font-medium transition-colors ${
                       active
-                        ? 'bg-slate-800/90 text-white'
-                        : 'text-slate-300 hover:bg-slate-900 hover:text-white'
+                        ? 'bg-gradient-to-r from-cyan-500/15 to-fuchsia-500/15 text-white border border-cyan-500/30'
+                        : 'text-slate-300 hover:bg-white/5 hover:text-white'
                     }`}
                   >
                     <span>{item.label}</span>
-                    {active && <span className="w-1.5 h-1.5 rounded-full bg-blue-500" aria-hidden="true" />}
                   </a>
                 );
               })}
-              <div className="pt-3 mt-2 border-t border-slate-800">
+              <div className="pt-3 mt-2 border-t border-white/10">
                 <button
                   type="button"
                   onClick={() => {
                     navigate('/contact');
                     setMobileOpen(false);
                   }}
-                  className="w-full min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold btn-webnix-primary rounded-lg transition-colors cursor-pointer"
                 >
                   Start a Project
                 </button>

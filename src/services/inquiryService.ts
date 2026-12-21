@@ -3,7 +3,13 @@ import type {
   AgencyPublicConfig,
   InquiryFormPayload,
   InquirySubmissionResponse,
+  SpamChallenge,
 } from '../types';
+
+export interface SecuritySession {
+  token: string;
+  challenge: SpamChallenge;
+}
 
 export class InquiryApiError extends Error {
   status: number;
@@ -34,16 +40,19 @@ export async function fetchPublicConfig(): Promise<AgencyPublicConfig> {
   }
 }
 
-export async function fetchSecurityToken(): Promise<string> {
+export async function fetchSecuritySession(): Promise<SecuritySession> {
   const res = await fetch('/api/inquiries/token');
   if (!res.ok) {
     throw new Error('Could not initialize secure form session.');
   }
-  const data = (await res.json()) as { token?: string };
-  if (!data.token) {
-    throw new Error('Security token missing from server response.');
+  const data = (await res.json()) as { token?: string; challenge?: SpamChallenge };
+  if (!data.token || !data.challenge) {
+    throw new Error('Security challenge missing from server response.');
   }
-  return data.token;
+  return {
+    token: data.token,
+    challenge: data.challenge,
+  };
 }
 
 export async function submitProjectInquiry(
